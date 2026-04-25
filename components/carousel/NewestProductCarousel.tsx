@@ -2,18 +2,12 @@ import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "../ui/button";
 import { Suspense } from "react";
 import ProductCard from "../card/ProductCard";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "../ui/carousel";
+import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
 
 export default function NewestProductCarousel() {
   return (
     <div className="flex flex-col gap-3">
-      <div className="flex flex-row items-center justify-between">
+      <div className="flex flex-row items-center justify-between relative">
         <span className="font-semibold text-xl text-[#F9FAFB]">
           Newest products
         </span>
@@ -35,26 +29,25 @@ export default function NewestProductCarousel() {
       <Carousel
         opts={{
           align: "start",
+          containScroll: "trimSnaps",
         }}
-        className="w-full sm:max-w-2xl md:max-w-xl lg:max-w-4xl"
+        className="w-full"
       >
         <CarouselContent>
           {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="basis-9/12">
-              <div className="p-1">
-                <Suspense
-                  fallback={
-                    <div className="h-48 bg-[#1F2937] rounded-lg animate-pulse" />
-                  }
-                >
-                  <ProductCard />
-                </Suspense>
-              </div>
+            <CarouselItem key={index} className="basis-full md:basis-9/12">
+              <Suspense
+                fallback={
+                  <div className="h-48 bg-[#1F2937] rounded-lg animate-pulse" />
+                }
+              >
+                <ProductCard />
+              </Suspense>
             </CarouselItem>
           ))}
         </CarouselContent>
-        <CarouselPrevious />
-        <CarouselNext />
+        {/* <CarouselPrevious />
+        <CarouselNext /> */}
       </Carousel>
     </div>
   );

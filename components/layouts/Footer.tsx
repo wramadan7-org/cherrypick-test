@@ -2,8 +2,8 @@ import Image from "next/image";
 
 export default function Footer() {
   return (
-    <footer className="px-45 bg-transparent flex py-7 text-sm z-10">
-      <div className="flex flex-col xl:flex-row w-full gap-16">
+    <footer className="px-5 lg:px-8 bg-transparent flex items-center justify-center py-7 text-sm z-10">
+      <div className="flex flex-col xl:flex-row w-full max-w-6xl gap-16">
         <div className="flex flex-col gap-3 max-w-88 w-full">
           <button type="button" id="brand-footer" className="cursor-pointer">
             <Image

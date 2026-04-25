@@ -16,7 +16,7 @@ import ProfileImage from "@/assets/images/profile.jpg";
 
 export default function Navbar() {
   return (
-    <nav className="h-16 border-b border-[#1F2937] flex items-center justify-between px-8 py-3 bg-[radial-gradient(ellipse_33%_100%_at_center,#363B9F_30%,#1F2937_80%)] gap-19 z-50">
+    <nav className="h-16 border-b border-[#1F2937] flex items-center justify-between px-5 lg:px-8 py-3 bg-[radial-gradient(ellipse_33%_100%_at_center,#363B9F_30%,#1F2937_80%)] gap-19 z-50">
       <div className="w-full max-w-102.5">
         <button
           type="button"

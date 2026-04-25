@@ -27,7 +27,7 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} h-full antialiased relative`}
     >
-      <body className="min-h-full flex flex-col gap-y-7 relative">
+      <body className="min-h-full flex flex-col gap-y-7">
         <Image
           src={BackgroundImage}
           alt="Background"
