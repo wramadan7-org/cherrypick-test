@@ -1,0 +1,147 @@
+import { Search } from "lucide-react";
+import {
+  InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
+} from "../ui/input-group";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
+import SellerMarketCard from "../card/SellerMarketCard";
+import { getReviewGames } from "@/features/showcase/review/games/service";
+import { Field, FieldLabel } from "@/components/ui/field";
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "@/components/ui/pagination";
+import {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+
+export default async function SellerTab() {
+  const games = await getReviewGames();
+
+  return (
+    <Tabs defaultValue="overview" className="text-[#D1D5DB] gap-3">
+      <TabsList variant="line">
+        <TabsTrigger
+          value="best-speed-markets"
+          className="text-[#D1D5DB] data-[state=active]:text-[#00A8E9] data-[state=active]:bg-transparent data-[state=active]:after:bg-[#00A8E9]"
+        >
+          BestSpeed markets
+        </TabsTrigger>
+        <TabsTrigger
+          value="recent-reviews"
+          className="text-[#D1D5DB] data-[state=active]:text-[#00A8E9] data-[state=active]:bg-transparent data-[state=active]:after:bg-[#00A8E9]"
+        >
+          Recent reviews
+        </TabsTrigger>
+      </TabsList>
+      <TabsContent value="best-speed-markets">
+        <div className="p-5 border border-[#374151] bg-[#1F2937] rounded-lg gap-5 flex flex-col">
+          <div className="flex flex-row items-center justify-between">
+            <h3 className="text-[#F9FAFB] text-xl font-semibold leading-7 tracking-tight">
+              BestSpeed markets
+            </h3>
+            <div className="flex flex-1 items-center justify-end">
+              <InputGroup className="max-w-58 bg-[#111827] border border-[#374151] py-1.5 px-3 gap-3">
+                <InputGroupInput
+                  placeholder="Search markets..."
+                  className="placeholder:text-[#6B7280] text-sm px-0"
+                />
+                <InputGroupAddon align={"inline-end"}>
+                  <Search color="#F3F4F6" width={20} height={20} />
+                </InputGroupAddon>
+              </InputGroup>
+            </div>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-2 max-md:grid-cols-1 gap-3">
+            {games.data.data.map((game, index) => (
+              <div className="col-span-1" key={`${game.game.name}-${index}`}>
+                <SellerMarketCard game={game} />
+              </div>
+            ))}
+          </div>
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Field orientation="horizontal" className="w-fit">
+              <Select defaultValue="10">
+                <SelectTrigger
+                  className="w-18.75 h-10! px-3 py-2 bg-[#111827] border border-[#374151] text-[#F9FAFB] [&_svg]:text-[#F9FAFB]"
+                  id="select-rows-per-page"
+                >
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent align="start">
+                  <SelectGroup>
+                    <SelectItem value="10">10</SelectItem>
+                    <SelectItem value="25">25</SelectItem>
+                    <SelectItem value="50">50</SelectItem>
+                    <SelectItem value="100">100</SelectItem>
+                  </SelectGroup>
+                </SelectContent>
+              </Select>
+              <FieldLabel htmlFor="select-rows-per-page">
+                Rows per page
+              </FieldLabel>
+            </Field>
+            <Pagination className="mx-0 w-auto">
+              <PaginationContent>
+                <PaginationItem className="text-[#E5E7EB] ">
+                  <PaginationPrevious
+                    className="[&_svg]:w-5! [&_svg]:h-5! [&_svg]:font-semibold!"
+                    href="#"
+                  />
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink
+                    href="#"
+                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9"
+                  >
+                    1
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink
+                    href="#"
+                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9"
+                    isActive
+                  >
+                    2
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationLink
+                    href="#"
+                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9"
+                  >
+                    3
+                  </PaginationLink>
+                </PaginationItem>
+                <PaginationItem>
+                  <PaginationEllipsis className="text-[#9CA3AF] p-2" />
+                </PaginationItem>
+                <PaginationItem className="text-[#E5E7EB]">
+                  <PaginationNext
+                    className="[&_svg]:w-5! [&_svg]:h-5! [&_svg]:font-semibold!"
+                    href="#"
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          </div>
+        </div>
+      </TabsContent>
+      <TabsContent value="recent-reviews">
+        <p className="text-[#D1D5DB]">Content for Recent reviews</p>
+      </TabsContent>
+    </Tabs>
+  );
+}

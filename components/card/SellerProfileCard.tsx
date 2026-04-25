@@ -12,7 +12,6 @@ export default async function SellerProfileCard() {
     getUserBadges(),
   ]);
 
-  console.log("PROFIE", profile);
   return (
     <section
       id="seller-profile-card"

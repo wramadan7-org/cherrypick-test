@@ -3,8 +3,11 @@ import { Button } from "../ui/button";
 import { Suspense } from "react";
 import ProductCard from "../card/ProductCard";
 import { Carousel, CarouselContent, CarouselItem } from "../ui/carousel";
+import { getListings } from "@/features/showcase/newest-listing/service";
 
-export default function NewestProductCarousel() {
+export default async function NewestProductCarousel() {
+  const products = await getListings();
+
   return (
     <div className="flex flex-col gap-3">
       <div className="flex flex-row items-center justify-between relative">
@@ -31,17 +34,17 @@ export default function NewestProductCarousel() {
           align: "start",
           containScroll: "trimSnaps",
         }}
-        className="w-full"
+        className="w-full max-w-md sm:max-w-max"
       >
         <CarouselContent>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index} className="basis-full md:basis-9/12">
+          {products.data.map((product, index) => (
+            <CarouselItem key={index} className="basis-full lg:basis-9/12">
               <Suspense
                 fallback={
                   <div className="h-48 bg-[#1F2937] rounded-lg animate-pulse" />
                 }
               >
-                <ProductCard />
+                <ProductCard product={product} />
               </Suspense>
             </CarouselItem>
           ))}
