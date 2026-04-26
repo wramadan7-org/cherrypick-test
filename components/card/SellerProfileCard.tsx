@@ -26,7 +26,7 @@ export default async function SellerProfileCard() {
           />
         </Avatar>
         <div className="flex flex-col gap-2 items-center justify-center">
-          <h2 className="text-white font-semibold text-2xl text-center">
+          <h2 className="text-white font-semibold text-2xl text-center leading-8 truncate tracking-tight">
             {profile.data.username}
           </h2>
           <div className="flex flex-row items-center justify-center gap-0.5">
@@ -40,7 +40,7 @@ export default async function SellerProfileCard() {
               />
             </div>
             <div className="flex">
-              <span className="text-[#FBBF24] text-sm font-semibold">
+              <span className="text-[#FBBF24] text-sm leading-5 font-semibold">
                 {(
                   Math.floor(profile.data.seller.review_stats.avg_rating * 10) /
                   10
@@ -48,19 +48,19 @@ export default async function SellerProfileCard() {
               </span>
             </div>
             <div className="flex">
-              <span className="text-[#9CA3AF] text-sm">
+              <span className="text-[#9CA3AF] text-xs leading-5">
                 ({profile.data.seller.review_stats.total_reviews} reviews)
               </span>
             </div>
           </div>
-          <span className="text-[#9CA3AF] text-xs text-center">
+          <span className="text-[#9CA3AF] text-xs text-center leading-5">
             Member sience {new Date(profile.data.created_at).getFullYear()}
           </span>
         </div>
         <div className="p-[0.1px] cursor-pointer bg-linear-to-r from-[#00A8E9]/50 to-[#5961F3]/50 rounded-lg hover:bg-none">
           <Button
             variant="default"
-            className="px-3 py-1.5 w-full max-w-34 shadow-sm bg-linear-to-br from-[#5961F3]/30 to-[#00A8E9]/30 rounded-lg cursor-pointer text-[#F9FAFB] text-xs"
+            className="px-3 py-1.5 w-34 shadow-sm bg-linear-to-br from-[#5961F3]/30 to-[#00A8E9]/30 rounded-lg cursor-pointer text-[#F9FAFB] text-xs leading-3.5 font-medium"
           >
             <MessageCircleMore width={16} height={16} /> Chat seller
           </Button>
@@ -68,17 +68,21 @@ export default async function SellerProfileCard() {
       </div>
       <div className="border border-[#374151] w-full"></div>
       <div className="flex flex-col gap-3">
-        <h3 className="text-[#F9FAFB] font-semibold text-xl">About</h3>
-        <span className="whitespace-pre-line text-[#D1D5DB] text-sm">
+        <h3 className="text-[#F9FAFB] font-semibold text-xl leading-7 tracking-tight">
+          About
+        </h3>
+        <span className="whitespace-pre-line text-[#D1D5DB] text-sm leading-5">
           {profile.data.seller.about}
         </span>
       </div>
       <div className="flex flex-col gap-3">
         <div className="flex flex-row items-center justify-between">
-          <h3 className="text-[#F9FAFB] font-semibold text-xl">Badges</h3>
+          <h3 className="text-[#F9FAFB] font-semibold text-xl leading-7 tracking-tight">
+            Badges
+          </h3>
           <Link
             href="/"
-            className="text-[#00A8E9] hover:text-[#0180b2] text-xs underline"
+            className="text-[#00A8E9] hover:text-[#0180b2] text-xs leading-5 font-normal underline"
           >
             See all badges
           </Link>

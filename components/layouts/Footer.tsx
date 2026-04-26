@@ -18,7 +18,7 @@ export default function Footer() {
               }}
             />
           </button>
-          <span className="text-[#D1D5DB] font-normal">
+          <span className="text-[#D1D5DB] font-normal leading-5">
             <span className="font-bold">GameMarket.gg</span> is a crypto-powered
             marketplace to buy and sell game accounts, items, services, top-up,
             and other digital assets.
@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row flex-1 justify-between gap-8">
           <div className="w-full max-w-50 flex flex-col gap-3">
             <span className="text-[#F9FAFB] font-semibold">Info</span>
-            <div className="flex flex-col gap-2 text-[#D1D5DB]">
+            <div className="flex flex-col gap-2 text-[#D1D5DB] font-medium">
               <span>FAQ</span>
               <span>About</span>
               <span>News</span>
@@ -37,7 +37,7 @@ export default function Footer() {
           </div>
           <div className="w-full max-w-50 flex flex-col gap-3">
             <span className="text-[#F9FAFB] font-semibold">Quick Links</span>
-            <div className="flex flex-col gap-2 text-[#D1D5DB]">
+            <div className="flex flex-col gap-2 text-[#D1D5DB] font-medium">
               <span>Submit a Request</span>
               <span>Bug Bounty Hunter</span>
               <span>GM Coins Merchants</span>
@@ -61,7 +61,7 @@ export default function Footer() {
                 height={20}
               />
             </div>
-            <div className="flex flex-col gap-2 text-[#D1D5DB]">
+            <div className="flex flex-col gap-2 text-[#D1D5DB] font-normal text-sm">
               <span>© 2025 GameMarket.gg</span>
               <span>All rights reserved.</span>
             </div>

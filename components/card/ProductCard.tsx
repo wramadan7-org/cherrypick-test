@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { Listing } from "@/features/showcase/newest-listing/type";
+import LogoGM from "@/assets/images/logo-gm.png";
 
 interface Props {
   product: Listing;
@@ -11,7 +12,16 @@ interface Props {
 
 export default async function ProductCard({ product }: Props) {
   return (
-    <div className="flex flex-col gap-3 p-3 border border-[#374151] bg-linear-to-r from-[#1F293700] to-[#484EC9]/30 rounded-lg min-h-[253.2px]">
+    <div className="flex flex-col gap-3 p-3 border border-[#374151] bg-linear-to-r from-[#1F293700] to-[#484EC9]/30 rounded-lg min-h-[253.2px] relative overflow-hidden">
+      <div className="absolute -right-2/3 -z-10 top-0 h-full w-full">
+        <Image
+          src={LogoGM}
+          alt="Logo GM"
+          height={253.2}
+          width={300}
+          className="object-cover object-center bg-no-repeat"
+        />
+      </div>
       <div className="flex flex-row w-full items-center justify-between">
         <div className="flex flex-row flex-1 gap-1 items-center justify-start">
           <Avatar className="border border-white w-5! h-5!">
@@ -23,12 +33,12 @@ export default async function ProductCard({ product }: Props) {
               className="object-cover object-center"
             />
           </Avatar>
-          <span className="text-white text-xs font-semibold">
+          <span className="text-white text-xs leading-5 font-semibold">
             {product.game.name}
           </span>
         </div>
         <div className="flex">
-          <span className="text-[#E5E7EB] text-xs">
+          <span className="text-[#E5E7EB] text-xs leading-5">
             {formatTimeAgoIntl(product.created_at)}
           </span>
         </div>
@@ -55,22 +65,24 @@ export default async function ProductCard({ product }: Props) {
                 <AvatarFallback>ER</AvatarFallback>
                 <AvatarBadge className="bg-[#22C55E] ring ring-white w-1.5! h-1.5! bottom-0 right-0" />
               </Avatar>
-              <span className="text-white text-xs font-semibold">
+              <span className="text-white text-xs leading-3.5 font-semibold">
                 {product.user.username}
               </span>
             </div>
             <div className="flex flex-row gap-1 items-center justify-start">
-              <Image
-                src={"/icons/star-100.svg"}
-                width={12}
-                height={12}
-                priority
-                alt="rating"
-              />
-              <span className="text-[#FBBF24] text-[10px] font-semibold">
-                {(Math.floor(product.user.avg_rating * 10) / 10).toFixed(1)}
-              </span>
-              <span className="text-[#9CA3AF] text-[10px]">
+              <div className="flex flex-row gap-0.5 items-center justify-center">
+                <Image
+                  src={"/icons/star-100.svg"}
+                  width={12}
+                  height={12}
+                  priority
+                  alt="rating"
+                />
+                <span className="text-[#FBBF24] text-[10px] font-semibold leading-5">
+                  {(Math.floor(product.user.avg_rating * 10) / 10).toFixed(1)}
+                </span>
+              </div>
+              <span className="text-[#9CA3AF] text-[10px] leading-5">
                 ({product.user.total_reviews})
               </span>
             </div>
@@ -82,7 +94,7 @@ export default async function ProductCard({ product }: Props) {
           </span>
           <Link
             href={"/"}
-            className="text-[10px] font-semibold text-[#E5E7EB] underline hover:text-[#a9aaac] w-fit leading-2"
+            className="text-[10px] font-semibold text-[#E5E7EB] underline hover:text-[#a9aaac] w-fit leading-3.5"
           >
             Show description
           </Link>
@@ -130,7 +142,7 @@ export default async function ProductCard({ product }: Props) {
             )}
           </div>
           <div className="p-3 gap-3 bg-[#111827] h-14 rounded-lg">
-            <span className="text-[#FCD34D] text-xl font-semibold tracking-tight">
+            <span className="text-[#FCD34D] text-xl font-semibold tracking-tight leading-7">
               $49.99
             </span>
           </div>

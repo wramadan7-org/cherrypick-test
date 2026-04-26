@@ -30,17 +30,21 @@ export default async function SellerTab() {
   const games = await getReviewGames();
 
   return (
-    <Tabs defaultValue="overview" className="text-[#D1D5DB] gap-3">
+    <Tabs
+      defaultValue="best-speed-markets"
+      className="text-[#D1D5DB] gap-3 relative"
+    >
+      <div className="absolute top-[31.5px] w-full border-b border-[#374151]"></div>
       <TabsList variant="line">
         <TabsTrigger
           value="best-speed-markets"
-          className="text-[#D1D5DB] data-[state=active]:text-[#00A8E9] data-[state=active]:bg-transparent data-[state=active]:after:bg-[#00A8E9]"
+          className="text-[#D1D5DB] font-medium text-sm leading-4 data-[state=active]:font-semibold data-[state=active]:text-transparent data-[state=active]:bg-transparent data-[state=active]:bg-linear-to-r from-[#5961F3] to-[#00A8E9] data-[state=active]:bg-clip-text data-[state=active]:after:bg-linear-to-r data-[state=active]:after:from-[#5961F3] data-[state=active]:after:to-[#00A8E9] data-[state=active]:after:shadow-[0_-3px_10px_rgba(89,97,243,1)]"
         >
           BestSpeed markets
         </TabsTrigger>
         <TabsTrigger
           value="recent-reviews"
-          className="text-[#D1D5DB] data-[state=active]:text-[#00A8E9] data-[state=active]:bg-transparent data-[state=active]:after:bg-[#00A8E9]"
+          className="text-[#D1D5DB] font-medium text-sm leading-4 data-[state=active]:font-semibold data-[state=active]:text-transparent data-[state=active]:bg-transparent data-[state=active]:bg-linear-to-r from-[#5961F3] to-[#00A8E9] data-[state=active]:bg-clip-text data-[state=active]:after:bg-linear-to-r data-[state=active]:after:from-[#5961F3] data-[state=active]:after:to-[#00A8E9] data-[state=active]:after:shadow-[0_-3px_10px_rgba(89,97,243,1)]"
         >
           Recent reviews
         </TabsTrigger>
@@ -63,7 +67,7 @@ export default async function SellerTab() {
               </InputGroup>
             </div>
           </div>
-          <div className="grid grid-cols-1 lg:grid-cols-2 max-md:grid-cols-1 gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-2 max-md:grid-cols-1 gap-5">
             {games.data.data.map((game, index) => (
               <div className="col-span-1" key={`${game.game.name}-${index}`}>
                 <SellerMarketCard game={game} />

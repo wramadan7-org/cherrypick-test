@@ -41,7 +41,7 @@ export default function Navbar() {
           <InputGroupInput
             id="search"
             placeholder="Browse 1.700+ game markets..."
-            className="text-sm text-[#F9FAFB] placeholder:text-[#F9FAFB] py-2 pl-3"
+            className="text-sm text-[#F9FAFB] leading-4 placeholder:text-[#F9FAFB] py-2 pl-3"
           />
           <InputGroupAddon align="inline-end" className="pr-3 py-2">
             <ChevronDown
@@ -54,7 +54,7 @@ export default function Navbar() {
           </InputGroupAddon>
         </InputGroup>
       </div>
-      <div className="flex flex-row items-center justify-end gap-4 w-full max-w-98.5">
+      <div className="flex-row items-center justify-end gap-4 w-full max-w-98.5 hidden sm:flex">
         <div className="max-w-27 flex flex-row gap-3">
           <button
             type="button"
