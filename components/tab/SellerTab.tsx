@@ -74,7 +74,7 @@ export default async function SellerTab() {
             <Field orientation="horizontal" className="w-fit">
               <Select defaultValue="10">
                 <SelectTrigger
-                  className="w-18.75 h-10! px-3 py-2 bg-[#111827] border border-[#374151] text-[#F9FAFB] [&_svg]:text-[#F9FAFB]"
+                  className="w-17! h-10! px-3 py-2 bg-[#111827] border border-[#374151] text-[#6B7280] [&_svg]:text-[#F3F4F6] [&_svg]:w-5! [&_svg]:h-5! shadow-sm"
                   id="select-rows-per-page"
                 >
                   <SelectValue />
@@ -89,21 +89,25 @@ export default async function SellerTab() {
                 </SelectContent>
               </Select>
               <FieldLabel htmlFor="select-rows-per-page">
-                Rows per page
+                <span className="text-sm leading-4 font-normal text-[#9CA3AF]">
+                  Showing <span className="font-semibold">1</span> of{" "}
+                  <span className="font-semibold">10</span> from{" "}
+                  <span className="font-semibold">20</span> Results
+                </span>
               </FieldLabel>
             </Field>
-            <Pagination className="mx-0 w-auto">
+            <Pagination className="mx-0 w-auto text-[#9CA3AF]!">
               <PaginationContent>
-                <PaginationItem className="text-[#E5E7EB] ">
+                <PaginationItem>
                   <PaginationPrevious
-                    className="[&_svg]:w-5! [&_svg]:h-5! [&_svg]:font-semibold!"
+                    className="[&_svg]:w-5! [&_svg]:h-5! text-[#E5E7EB] text-sm font-normal leading-4"
                     href="#"
                   />
                 </PaginationItem>
                 <PaginationItem>
                   <PaginationLink
                     href="#"
-                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9"
+                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9 text-sm font-normal leading-4"
                   >
                     1
                   </PaginationLink>
@@ -111,7 +115,7 @@ export default async function SellerTab() {
                 <PaginationItem>
                   <PaginationLink
                     href="#"
-                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9"
+                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9 text-sm font-normal leading-4"
                     isActive
                   >
                     2
@@ -120,7 +124,7 @@ export default async function SellerTab() {
                 <PaginationItem>
                   <PaginationLink
                     href="#"
-                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9"
+                    className="data-[active=true]:bg-[#374151] border-none ring-0 data-[active=true]:text-[#F9FAFB] text-[#9CA3AF] p-2 w-9 h-9 text-sm font-normal leading-4"
                   >
                     3
                   </PaginationLink>
@@ -128,9 +132,9 @@ export default async function SellerTab() {
                 <PaginationItem>
                   <PaginationEllipsis className="text-[#9CA3AF] p-2" />
                 </PaginationItem>
-                <PaginationItem className="text-[#E5E7EB]">
+                <PaginationItem className="gap-2">
                   <PaginationNext
-                    className="[&_svg]:w-5! [&_svg]:h-5! [&_svg]:font-semibold!"
+                    className="[&_svg]:w-5! [&_svg]:h-5! [&_svg]:font-semibold! text-[#E5E7EB] text-sm font-normal leading-4"
                     href="#"
                   />
                 </PaginationItem>
