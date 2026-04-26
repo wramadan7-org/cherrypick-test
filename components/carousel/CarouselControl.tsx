@@ -9,7 +9,7 @@ export function CarouselControl() {
     useCarousel();
 
   return (
-    <div className="flex flex-row gap-1 items-center justify-center absolute top-0 right-0">
+    <div className="flex flex-row gap-1 items-center justify-center absolute top-0.5 right-0">
       <Button
         variant="outline"
         className={`disabled:opacity-15 disabled:cursor-not-allowed cursor-pointer rounded-full w-6 h-6 p-1 border border-[#7BC5F5] bg-linear-to-r from-[#00A8E9]/20 from-0% to-[#5961F3]/10 hover:bg-linear-grandient-to-r hover:from-[#00A8E9]/40 hover:to-[#5961F3]/20`}
