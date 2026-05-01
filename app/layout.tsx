@@ -27,13 +27,12 @@ export default function RootLayout({
       lang="en"
       className={`${plusJakartaSans.variable} h-full antialiased relative`}
     >
-      <body className="min-h-full flex flex-col gap-y-7">
+      <body className="min-h-full flex flex-col gap-y-7 z-10">
         <Image
           src={BackgroundImage}
           alt="Background"
-          fill
           loading="eager"
-          className="object-contain object-bottom-center"
+          className="object-contain object-bottom-center w-full h-full absolute top-0 z-0"
         />
         <Navbar />
         {children}
