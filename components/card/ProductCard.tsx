@@ -145,7 +145,7 @@ export default async function ProductCard({ product }: Props) {
           </div>
           <div className="p-3 gap-3 bg-[#111827] h-14 rounded-lg">
             <span className="text-[#FCD34D] text-xl font-semibold tracking-tight leading-7">
-              $49.99
+              ${product.price}
             </span>
           </div>
         </div>
