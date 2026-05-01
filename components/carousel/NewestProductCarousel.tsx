@@ -5,8 +5,6 @@ import { getListings } from "@/features/showcase/newest-listing/service";
 import { CarouselControl } from "./CarouselControl";
 
 export default async function NewestProductCarousel() {
-  // const { scrollPrev, scrollNext } = useCarousel();
-
   const products = await getListings();
 
   return (
@@ -25,13 +23,17 @@ export default async function NewestProductCarousel() {
       >
         <CarouselContent>
           {products.data.map((product, index) => (
-            <CarouselItem key={index} className="basis-full sm:basis-9/12">
+            <CarouselItem
+              key={index}
+              className="basis-full w-5 sm:w-auto md:basis-9/12 min-w-0"
+            >
               <Suspense
                 fallback={
                   <div className="h-48 bg-[#1F2937] rounded-lg animate-pulse" />
                 }
               >
                 <ProductCard product={product} />
+                {/* <h1 className="text-white w-full bg-blue-500">{index}</h1> */}
               </Suspense>
             </CarouselItem>
           ))}

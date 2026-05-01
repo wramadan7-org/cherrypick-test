@@ -19,7 +19,7 @@ export default async function ProductCard({ product }: Props) {
           alt="Logo GM"
           height={253.2}
           width={300}
-          className="object-cover object-center bg-no-repeat"
+          className="object-cover object-center bg-no-repeat w-auto h-auto"
         />
       </div>
       <div className="flex flex-row w-full items-center justify-between">
@@ -45,11 +45,13 @@ export default async function ProductCard({ product }: Props) {
       </div>
       <div className="flex flex-col md:flex-row gap-3">
         <div className="relative">
-          <div className="w-full h-26 md:h-auto md:w-49.75 max-h-49.5! overflow-hidden">
+          <div className="w-full md:h-auto md:w-49.75 max-h-49.5! overflow-hidden">
             <Image
               src={product.thumbnail}
               alt={`${product.game.name}-${product.user.username}`}
-              fill
+              width={400.2}
+              height={198.2}
+              loading="eager"
               className="object-cover object-center rounded-lg overflow-hidden mask-b-from-50%"
             />
           </div>
