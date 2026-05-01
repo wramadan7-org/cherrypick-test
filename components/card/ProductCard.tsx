@@ -17,9 +17,7 @@ export default async function ProductCard({ product }: Props) {
         <Image
           src={LogoGM}
           alt="Logo GM"
-          height={253.2}
-          width={300}
-          className="object-cover object-center bg-no-repeat w-auto h-auto"
+          className="object-cover object-center bg-no-repeat w-75 h-75"
         />
       </div>
       <div className="flex flex-row w-full items-center justify-between">
