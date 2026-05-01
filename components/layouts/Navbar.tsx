@@ -6,6 +6,7 @@ import {
   ShoppingCart,
   Bell,
   MessageCircleMore,
+  Menu,
 } from "lucide-react";
 import {
   InputGroup,
@@ -16,7 +17,7 @@ import ProfileImage from "@/assets/images/profile.jpg";
 
 export default function Navbar() {
   return (
-    <nav className="h-16 border-b border-[#1F2937] flex items-center justify-between px-5 lg:px-8 py-3 bg-[radial-gradient(ellipse_33%_100%_at_center,#363B9F_30%,#1F2937_80%)] gap-19 z-50">
+    <nav className="h-16 border-b border-[#1F2937] flex items-center justify-between px-5 lg:px-8 py-3 bg-[radial-gradient(ellipse_33%_100%_at_center,#363B9F_30%,#1F2937_80%)] gap-5 md:gap-19 z-50">
       <div className="w-full max-w-102.5">
         <button
           type="button"
@@ -37,7 +38,7 @@ export default function Navbar() {
         </button>
       </div>
       <div className="w-full flex items-center justify-center">
-        <InputGroup className="max-w-105 border border-[#374151] bg-[#111827] gap-3.5 shadow-sm h-10">
+        <InputGroup className="max-w-105 min-w-32 border border-[#374151] bg-[#111827] gap-3.5 shadow-sm h-10">
           <InputGroupInput
             id="search"
             placeholder="Browse 1.700+ game markets..."
@@ -54,7 +55,7 @@ export default function Navbar() {
           </InputGroupAddon>
         </InputGroup>
       </div>
-      <div className="flex-row items-center justify-end gap-4 w-full max-w-98.5 hidden sm:flex">
+      <div className="flex-row items-center justify-end gap-4 w-full max-w-98.5 hidden md:flex">
         <div className="max-w-27 flex flex-row gap-3">
           <button
             type="button"
@@ -91,7 +92,7 @@ export default function Navbar() {
             </span>
           </button>
         </div>
-        <div className="max-w-31 px-2 py-2.5 bg-[#111827] border border-[#646464] gap-1 flex flex-row items-center justify-center rounded-xl">
+        <div className="w-31 px-2 py-2.5 bg-[#111827] border border-[#646464] gap-1 flex flex-row items-center justify-center rounded-xl">
           <Image src={"/balance.svg"} width={20} height={20} alt="Balance" />
           <span className="text-white text-sm font-semibold">$99,999.00</span>
         </div>
@@ -109,6 +110,8 @@ export default function Navbar() {
               objectPosition: "center",
               width: "2.25rem",
               height: "2.25rem",
+              minWidth: "2rem",
+              minHeight: "2rem",
             }}
             className="rounded-full bg-[#D9D9D9]"
           />
@@ -133,6 +136,11 @@ export default function Navbar() {
               height: "1.25rem",
             }}
           />
+        </button>
+      </div>
+      <div className="flex md:hidden items-center justify-end w-full">
+        <button type="button" className="bg-transparent p-2 cursor-pointer">
+          <Menu width={20} height={20} className="text-[#F3F4F6]" />
         </button>
       </div>
     </nav>
