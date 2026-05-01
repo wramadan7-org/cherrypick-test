@@ -51,12 +51,12 @@ export default async function SellerTab() {
       </TabsList>
       <TabsContent value="best-speed-markets">
         <div className="p-5 border border-[#374151] bg-[#1F2937] rounded-lg gap-5 flex flex-col">
-          <div className="flex flex-row items-center justify-between">
+          <div className="flex flex-col sm:flex-row text-start sm:items-center justify-between gap-2">
             <h3 className="text-[#F9FAFB] text-xl font-semibold leading-7 tracking-tight">
               BestSpeed markets
             </h3>
-            <div className="flex flex-1 items-center justify-end">
-              <InputGroup className="max-w-58 bg-[#111827] border border-[#374151] py-1.5 px-3 gap-3">
+            <div className="flex flex-1 items-center sm:justify-end">
+              <InputGroup className="w-full sm:max-w-58 bg-[#111827] border border-[#374151] py-1.5 px-3 gap-3">
                 <InputGroupInput
                   placeholder="Search markets..."
                   className="placeholder:text-[#6B7280] text-sm px-0"
