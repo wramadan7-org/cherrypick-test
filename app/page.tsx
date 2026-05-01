@@ -6,7 +6,7 @@ import { Suspense } from "react";
 
 export default async function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-transparent px-5 lg:px-8">
+    <div className="flex flex-col flex-1 items-center justify-center bg-transparent px-5 lg:px-8 z-10">
       <main className="flex flex-1 flex-col sm:flex-row items-center justify-between sm:items-start w-full max-w-6xl gap-6 z-10">
         <div className="w-full sm:max-w-63">
           <Suspense fallback={<SellerProfileCardSkeleton />}>
